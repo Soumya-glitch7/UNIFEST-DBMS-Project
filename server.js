@@ -20,6 +20,8 @@ const pool = typeof dbConfig === 'string'
   ? mysql.createPool(dbConfig)
   : mysql.createPool(dbConfig);
 
+const db = pool;
+
 app.get('/api/podiums-full', async (req, res) => {
     try {
         const [events] = await db.query(`
