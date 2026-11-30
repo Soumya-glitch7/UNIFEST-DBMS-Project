@@ -25,7 +25,7 @@ const db = pool;
 app.get('/api/podiums-full', async (req, res) => {
     try {
         const [events] = await db.query(`
-            SELECT e.event_id, e.event_name, e.status, c.category_name
+            SELECT e.event_id, e.event_name, e.status, e.prize_pool_inr, c.category_name
             FROM events e
             JOIN categories c ON e.category_id = c.category_id
         `);
@@ -40,6 +40,12 @@ app.get('/api/podiums-full', async (req, res) => {
             ORDER BY s.rank_position ASC
         `);
 
+        const [prizes] = await db.query(`
+            SELECT prize_id, item_name, brand, estimated_val_inr
+            FROM techprizes
+            ORDER BY estimated_val_inr DESC
+        `);
+
         const result = events.map(ev => {
             const evPodiums = standings
                 .filter(s => s.event_id === ev.event_id)
@@ -51,11 +57,36 @@ app.get('/api/podiums-full', async (req, res) => {
                     pts: s.pts
                 }));
 
+            const pool = Number(ev.prize_pool_inr || 0);
+            const upcomingPrizes = ev.status === 'Upcoming'
+                ? [
+                    {
+                        rank: 1,
+                        label: '1st Prize',
+                        cash: Math.round(pool * 0.5),
+                        tech_item: prizes[0]?.item_name || 'Winner Trophy'
+                    },
+                    {
+                        rank: 2,
+                        label: '2nd Prize',
+                        cash: Math.round(pool * 0.3),
+                        tech_item: prizes[1]?.item_name || 'Runner-Up Trophy'
+                    },
+                    {
+                        rank: 3,
+                        label: '3rd Prize',
+                        cash: Math.round(pool * 0.2),
+                        tech_item: prizes[4]?.item_name || prizes[2]?.item_name || 'Certificate & Trophy'
+                    }
+                ]
+                : [];
+
             return {
                 event_name: ev.event_name,
                 category_name: ev.category_name,
                 status: ev.status,
-                podiums: evPodiums
+                podiums: evPodiums,
+                upcoming_prizes: upcomingPrizes
             };
         });
 
