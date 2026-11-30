@@ -7,10 +7,11 @@ app.use(cors());
 app.use(express.json());
 
 const db = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
-    password: 'Ss2007P#GuOr',
-    database: 'unifest_db',
+    host: process.env.MYSQLHOST || 'mysql.railway.internal',
+    user: process.env.MYSQLUSER || 'root',
+    password: process.env.MYSQLPASSWORD || 'vaPVwePOZxCsLKjKHpcWSagSnQmIsYNw',
+    database: process.env.MYSQLDATABASE || 'railway',
+    port: Number(process.env.MYSQLPORT || 3306),
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
