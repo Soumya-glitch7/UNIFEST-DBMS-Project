@@ -1229,18 +1229,18 @@
         async function loadStandings() {
             const container = document.getElementById('completed-podiums-container');
             if (!container) return;
-
+        
             try {
                 const res = await fetch(`${API_BASE}/podiums-full`);
                 if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
                 
                 const podiumData = await res.json();
-                console.log("LIVE API /podiums-full DATA:", podiumData); // Check your F12 Console to verify this!
-
+                console.log("LIVE API /podiums-full DATA:", podiumData);
+        
                 container.innerHTML = podiumData.map(ev => {
                     let statusBadge = '';
                     let contentHTML = '';
-
+        
                     if (ev.status === 'Completed' && ev.podiums && ev.podiums.length > 0) {
                         statusBadge = '<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-xs"></i> Completed</span>';
                         
@@ -1257,7 +1257,7 @@
                                 rankStyle = "bg-amber-800/90 text-amber-200 border border-amber-600 shadow-md font-black";
                                 rankIcon = '<i class="fa-solid fa-award text-amber-300"></i>';
                             }
-
+        
                             return `
                                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-center justify-between text-xs hover:border-[#F5D042]/50 transition-all duration-300">
                                     <div class="flex items-center space-x-4">
@@ -1289,15 +1289,35 @@
                         `;
                     } else {
                         statusBadge = '<span class="bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-clock text-xs"></i> Upcoming</span>';
+                        const plannedPrizes = (ev.upcoming_prizes && ev.upcoming_prizes.length > 0)
+                            ? ev.upcoming_prizes
+                            : [
+                                { rank: 1, label: '1st Prize', cash: 0, tech_item: 'Winner Trophy' },
+                                { rank: 2, label: '2nd Prize', cash: 0, tech_item: 'Runner-Up Trophy' },
+                                { rank: 3, label: '3rd Prize', cash: 0, tech_item: '3rd Place Award' }
+                            ];
+        
                         contentHTML = `
-                            <div class="p-6 rounded-2xl bg-slate-900/60 border border-blue-500/30 text-center space-y-2">
-                                <i class="fa-solid fa-hourglass-start text-2xl text-blue-400"></i>
-                                <p class="text-sm font-black text-white">⚔️ Arena Awaiting Battle — Not Declared Yet!</p>
-                                <p class="text-xs text-slate-400">Teams are preparing. Check back once the event concludes for verified leaderboard standings.</p>
+                            <div class="space-y-2.5 pt-2">
+                                <p class="text-[11px] font-black text-[#F5D042] uppercase tracking-wider">Upcoming Event Prizes (1st • 2nd • 3rd)</p>
+                                ${plannedPrizes.map(p => `
+                                    <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-blue-500/25 flex items-center justify-between text-xs">
+                                        <div class="flex items-center gap-3">
+                                            <span class="px-2.5 py-1 rounded-lg bg-[#11226B] text-[#F5D042] font-black font-mono">#${p.rank}</span>
+                                            <div>
+                                                <p class="font-black text-white text-sm">${p.label}</p>
+                                                <p class="text-slate-300 text-xs">${p.tech_item}</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-black text-[#F5D042] bg-[#040B28] px-3.5 py-1.5 rounded-xl border border-[#F5D042]/30 font-mono">
+                                            ₹${Number(p.cash || 0).toLocaleString()}
+                                        </span>
+                                    </div>
+                                `).join('')}
                             </div>
                         `;
                     }
-
+        
                     return `
                         <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-[#F5D042]/30 space-y-5 shadow-2xl relative overflow-hidden">
                             <div class="absolute top-0 right-0 w-32 h-32 bg-[#F5D042]/5 rounded-bl-full pointer-events-none"></div>
@@ -1317,7 +1337,7 @@
                         </div>
                     `;
                 }).join('');
-
+        
             } catch (err) {
                 console.error("API Fetch Error:", err);
                 container.innerHTML = `
