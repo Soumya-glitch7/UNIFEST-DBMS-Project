@@ -6,16 +6,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const db = mysql.createPool({
-    host: process.env.MYSQLHOST || 'mysql.railway.internal',
-    user: process.env.MYSQLUSER || 'root',
-    password: process.env.MYSQLPASSWORD || 'vaPVwePOZxCsLKjKHpcWSagSnQmIsYNw',
-    database: process.env.MYSQLDATABASE || 'railway',
-    port: Number(process.env.MYSQLPORT || 3306),
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
-});
+const dbConfig = process.env.MYSQL_URL || {
+  host: process.env.MYSQLHOST || process.env.DB_HOST || 'localhost',
+  port: Number(process.env.MYSQLPORT || process.env.DB_PORT || 3306),
+  user: process.env.MYSQLUSER || process.env.DB_USER || 'root',
+  password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || '',
+  database: process.env.MYSQLDATABASE || process.env.DB_NAME || 'railway',
+  waitForConnections: true,
+  connectionLimit: 10
+};
+
+const pool = typeof dbConfig === 'string'
+  ? mysql.createPool(dbConfig)
+  : mysql.createPool(dbConfig);
 
 app.get('/api/podiums-full', async (req, res) => {
     try {
