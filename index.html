@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIFEST '26 | Flagship Cultural & Tech Fest</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome 6.5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Syne"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        navyDark: '#040B28',
+                        navyCard: '#091547',
+                        navyAccent: '#11226B',
+                        cyberGold: '#F5D042',
+                        goldHover: '#ECC02F',
+                        goldGlow: 'rgba(245, 208, 66, 0.4)',
+                        cyanGlow: 'rgba(34, 211, 238, 0.3)'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'shimmer': 'shimmer 2.5s linear infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(245, 208, 66, 0.2)' },
+                            '100%': { boxShadow: '0 0 35px rgba(245, 208, 66, 0.55)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base typography & aesthetics */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #03081E;
+            color: #F1F5F9;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(18, 37, 114, 0.45) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(245, 208, 66, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(9, 21, 71, 0.6) 0%, transparent 60%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(12, 25, 78, 0.75) 0%, rgba(6, 15, 52, 0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 208, 66, 0.22);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-panel-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 208, 66, 0.55);
+            box-shadow: 0 20px 45px -10px rgba(10, 23, 78, 0.9), 0 0 25px rgba(245, 208, 66, 0.2);
+        }
+
+        .glow-gold {
+            box-shadow: 0 0 30px rgba(245, 208, 66, 0.35);
+        }
+
+        .glow-gold-subtle {
+            box-shadow: 0 0 15px rgba(245, 208, 66, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040B28;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #11226B;
+            border-radius: 9999px;
+            border: 2px solid #040B28;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F5D042;
+        }
+
+        /* Animation Keyframe transitions */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-fade {
+            animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Cyber grid lines */
+        .cyber-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(245, 208, 66, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 208, 66, 0.04) 1px, transparent 1px);
+        }
+
+        /* Gold gradient text */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FFF099 0%, #F5D042 50%, #E5B810 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .badge-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            background: inherit;
+            filter: blur(4px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-[#F5D042] selection:text-[#040B28] cyber-grid">
+
+    <!-- User Login Gate Modal -->
+    <div id="user-login-gate" class="fixed inset-0 bg-[#020617]/95 backdrop-blur-xl z-[100] flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full p-7 sm:p-8 rounded-3xl border border-[#F5D042]/40 shadow-2xl space-y-6 animate-fade">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#F5D042] to-amber-400 text-[#040B28] flex items-center justify-center text-2xl font-black shadow-xl">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <h2 class="text-2xl font-display font-black text-white">Welcome to UNIFEST <span class="text-[#F5D042]">'26</span></h2>
+                <p class="text-xs text-slate-300">Log in with your <span class="text-[#F5D042] font-bold">@gmail.com</span> address to enter the portal.</p>
+            </div>
+
+            <form id="user-login-form" onsubmit="handleUserLogin(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-black text-[#F5D042] uppercase tracking-wider mb-1">Full Name</label>
+                    <input type="text" id="login-name" required placeholder="Enter your full name"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-[#F5D042] rounded-2xl px-4 py-3 text-white font-semibold outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-black text-[#F5D042] uppercase tracking-wider mb-1">College / University</label>
+                    <input type="text" id="login-college" required placeholder="Enter your college name"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-[#F5D042] rounded-2xl px-4 py-3 text-white font-semibold outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-black text-[#F5D042] uppercase tracking-wider mb-1">Gmail ID (@gmail.com only)</label>
+                    <input type="email" id="login-email" required
+                        pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
+                        title="Only @gmail.com addresses are allowed"
+                        placeholder="yourname@gmail.com"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-[#F5D042] rounded-2xl px-4 py-3 text-white font-semibold outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-black text-[#F5D042] uppercase tracking-wider mb-1">Phone Number</label>
+                    <input type="tel" id="login-phone" required placeholder="Enter 10-digit phone number"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-[#F5D042] rounded-2xl px-4 py-3 text-white font-semibold outline-none">
+                </div>
+
+                <button type="submit" id="login-submit-btn"
+                    class="w-full bg-gradient-to-r from-[#F5D042] to-amber-400 hover:from-amber-300 hover:to-amber-500 text-[#040B28] font-black py-3.5 rounded-2xl shadow-xl text-sm transition-all">
+                    Enter UNIFEST '26 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ambient background glow elements -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-slow"></div>
+    <div class="fixed bottom-10 right-10 w-[30rem] h-[30rem] bg-amber-400/8 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-[#050D33]/90 backdrop-blur-xl sticky top-0 z-50 border-b border-[#F5D042]/20 shadow-2xl transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20 sm:h-24">
+            
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3.5 cursor-pointer group" onclick="switchTab('dashboard')">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-[#F5D042] to-amber-500 rounded-2xl blur-sm opacity-70 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="relative bg-gradient-to-br from-[#F5D042] to-amber-400 text-[#040B28] w-12 h-12 rounded-xl flex items-center justify-center font-black text-2xl shadow-xl transform group-hover:scale-105 transition-all">
+                        <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="font-display font-extrabold text-xl tracking-wider text-white uppercase group-hover:text-[#F5D042] transition-colors">
+                            UNIFEST <span class="text-[#F5D042]">'26</span>
+                        </h1>
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span class="bg-[#11226B]/80 border border-[#F5D042]/40 text-[#F5D042] text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest">LIVE</span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-[#F5D042] font-semibold tracking-widest uppercase flex items-center gap-1.5 opacity-90">
+                        <span>INNOVATE</span>
+                        <span class="text-slate-500">•</span>
+                        <span>CREATE</span>
+                        <span class="text-slate-500">•</span>
+                        <span>ELEVATE</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Central Nav Buttons with Dynamic Active Glow -->
+            <nav class="hidden lg:flex items-center space-x-1.5 bg-[#030820]/70 p-1.5 rounded-2xl border border-[#F5D042]/20 shadow-inner backdrop-blur-md">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#F5D042] to-amber-400 text-[#040B28] shadow-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i> Explore
+                </button>
+                <button onclick="switchTab('events')" id="nav-events" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-[#11226B]/60 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-trophy text-amber-400/80"></i> Events Catalog
+                </button>
+                <button onclick="switchTab('teams')" id="nav-teams" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-[#11226B]/60 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-users text-cyan-400/80"></i> Registered Squads
+                </button>
+                <button onclick="switchTab('prizes')" id="nav-prizes" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-[#11226B]/60 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-award text-yellow-400/80"></i> Prizes & Standings
+                </button>
+                <button onclick="switchTab('timeline')" id="nav-timeline" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-[#11226B]/60 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-days text-rose-400/80"></i> Timeline
+                </button>
+                <button onclick="switchTab('partners')" id="nav-partners" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-[#11226B]/60 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-handshake text-emerald-400/80"></i> Partners
+                </button>
+            </nav>
+
+            <!-- Quick Action CTA Button -->
+            <div class="flex items-center space-x-3">
+                <button onclick="openModal()" class="relative group overflow-hidden rounded-2xl p-px font-bold">
+                    <span class="absolute inset-0 bg-gradient-to-r from-[#F5D042] via-amber-300 to-[#F5D042] rounded-2xl animate-shimmer bg-[length:200%_100%]"></span>
+                    <span class="relative px-5 py-3 rounded-2xl bg-gradient-to-r from-[#F5D042] to-amber-400 text-[#040B28] text-xs font-black flex items-center gap-2 shadow-xl group-hover:scale-[1.02] transition-transform">
+                        <i class="fa-solid fa-user-plus text-sm"></i>
+                        <span class="hidden sm:inline">+ Register</span>
+                    </span>
+                </button>
+            </div>
+
+            <div id="logged-user-badge" class="hidden sm:flex items-center gap-2 bg-[#091547] border border-[#F5D042]/30 px-3.5 py-2 rounded-2xl text-xs">
+                <i class="fa-solid fa-circle-user text-[#F5D042] text-sm"></i>
+                <div class="leading-tight">
+                    <p id="header-user-name" class="font-black text-white truncate max-w-[120px]"></p>
+                    <p id="header-user-college" class="text-[10px] text-slate-400 truncate max-w-[120px]"></p>
+                </div>
+                <button type="button" onclick="logoutUser()" title="Switch User" class="ml-1 text-slate-400 hover:text-rose-400 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Scrollable Navigation Bar -->
+        <div class="lg:hidden flex items-center space-x-1 px-4 py-2.5 overflow-x-auto border-t border-slate-800 bg-[#040A26]/80 backdrop-blur-md no-scrollbar">
+            <button onclick="switchTab('dashboard')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F5D042] text-[#040B28]"><i class="fa-solid fa-compass mr-1"></i> Explore</button>
+            <button onclick="switchTab('events')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#11226B]"><i class="fa-solid fa-trophy mr-1 text-amber-400"></i> Events</button>
+            <button onclick="switchTab('teams')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#11226B]"><i class="fa-solid fa-users mr-1 text-cyan-400"></i> Squads</button>
+            <button onclick="switchTab('prizes')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#11226B]"><i class="fa-solid fa-award mr-1 text-yellow-400"></i> Prizes</button>
+            <button onclick="switchTab('timeline')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#11226B]"><i class="fa-solid fa-calendar mr-1 text-rose-400"></i> Schedule</button>
+            <button onclick="switchTab('partners')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#11226B]"><i class="fa-solid fa-handshake mr-1 text-emerald-400"></i> Partners</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- ============================================== -->
+        <!-- 1. DASHBOARD TAB (EXPLORE)                     -->
+        <!-- ============================================== -->
+        <section id="tab-dashboard" class="space-y-8 animate-fade">
+            <!-- Hero Cyber Banner -->
+            <div class="relative rounded-3xl p-8 sm:p-12 md:p-14 shadow-2xl overflow-hidden border border-[#F5D042]/30 bg-gradient-to-br from-[#091547] via-[#0E1D5B] to-[#040A26]">
+                <!-- Decorative background elements -->
+                <div class="absolute -right-16 -bottom-16 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-bolt text-[260px] text-[#F5D042] transform rotate-12"></i>
+                </div>
+                <div class="absolute -top-24 -left-24 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-1/4 w-60 h-60 bg-[#F5D042]/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl space-y-5">
+                    <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#F5D042]/20 to-amber-500/10 text-[#F5D042] border border-[#F5D042]/40 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm">
+                        <i class="fa-solid fa-fire text-amber-400 animate-pulse"></i>
+                        <span>Annual Cultural & Tech Championship '26</span>
+                    </div>
+
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-black leading-tight tracking-tight text-white">
+                        Welcome to <span class="text-gradient-gold">UniFest '26</span>
+                    </h2>
+
+                    <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
+                        Featuring 10 competitive arenas across <span class="text-cyan-400 font-bold">Technical</span>, <span class="text-rose-400 font-bold">Cultural</span>, <span class="text-violet-400 font-bold">Literary</span>, and <span class="text-emerald-400 font-bold">Sports</span> domains. Backed by 15 normalized MySQL relational entities, real-time leaderboard points, and ₹50,000+ in tech prizes.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <button onclick="switchTab('events')" class="bg-gradient-to-r from-[#F5D042] to-amber-400 hover:from-amber-300 hover:to-amber-500 text-[#040B28] font-black px-7 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-trophy text-base"></i> Explore Events
+                        </button>
+                        <button onclick="openModal()" class="glass-panel text-[#F5D042] hover:text-white font-extrabold px-7 py-4 rounded-2xl border-2 border-[#F5D042]/60 hover:border-[#F5D042] hover:bg-[#F5D042]/15 transition-all duration-300 flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-user-plus text-base"></i> Register Squad Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Metric Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-3xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Total Events
+                            </p>
+                            <h3 class="text-3xl sm:text-4xl font-display font-black text-[#F5D042] mt-2 group-hover:scale-105 transition-transform">10</h3>
+                            <p class="text-[11px] text-slate-400 mt-1">4 Domains • Multi-arena</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#11226B] to-[#040B28] border border-[#F5D042]/40 flex items-center justify-center text-[#F5D042] text-2xl shadow-xl group-hover:rotate-6 transition-all">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#F5D042]/40 to-transparent"></div>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-3xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Tech Prize Pool
+                            </p>
+                            <h3 class="text-3xl sm:text-4xl font-display font-black text-[#F5D042] mt-2 group-hover:scale-105 transition-transform">₹50,000</h3>
+                            <p class="text-[11px] text-slate-400 mt-1">+ Flagship Hardware</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#11226B] to-[#040B28] border border-[#F5D042]/40 flex items-center justify-center text-[#F5D042] text-2xl shadow-xl group-hover:rotate-6 transition-all">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#F5D042]/40 to-transparent"></div>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-3xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Registered Squads
+                            </p>
+                            <h3 class="text-3xl sm:text-4xl font-display font-black text-cyan-400 mt-2 group-hover:scale-105 transition-transform">15 Teams</h3>
+                            <p class="text-[11px] text-slate-400 mt-1">60 Total Competitors</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#11226B] to-[#040B28] border border-cyan-400/40 flex items-center justify-center text-cyan-400 text-2xl shadow-xl group-hover:rotate-6 transition-all">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"></div>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-3xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Database Architecture
+                            </p>
+                            <h3 class="text-3xl sm:text-4xl font-display font-black text-emerald-400 mt-2 group-hover:scale-105 transition-transform">15 Tables</h3>
+                            <p class="text-[11px] text-slate-400 mt-1">3NF Normalized Relational</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#11226B] to-[#040B28] border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl shadow-xl group-hover:rotate-6 transition-all">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent"></div>
+                </div>
+            </div>
+
+            <!-- Arenas & Domain Showcase & Leaderboard Snapshot -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-2">
+                <!-- Left 2 Columns: Fest Arenas -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-[#F5D042]/30 space-y-6 shadow-2xl relative">
+                        <div class="flex items-center justify-between border-b border-[#F5D042]/20 pb-5">
+                            <div class="flex items-center space-x-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#F5D042]/20 border border-[#F5D042]/40 flex items-center justify-center text-[#F5D042] text-xl font-black">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-display font-black text-white">Festival Arenas & Disciplines</h3>
+                                    <p class="text-xs text-[#F5D042] font-semibold uppercase tracking-wider">Multi-Disciplinary Championship '26</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-[#11226B] text-slate-300 px-3 py-1 rounded-full border border-slate-700 hidden sm:inline-block">10 Total Events</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Technical -->
+                            <div class="p-6 rounded-2xl bg-slate-900/70 border border-cyan-500/30 space-y-2.5 hover:border-cyan-400 hover:bg-slate-900/90 transition-all duration-300 group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded-full uppercase border border-cyan-400/20">Technical</span>
+                                    <div class="w-8 h-8 rounded-lg bg-cyan-950/80 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-black text-white group-hover:text-cyan-300 transition-colors">Coding & Robotics</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Hackathon 2026, Robo Wars, AI Model Showdowns, and Cyber Security CTF battles.</p>
+                            </div>
+
+                            <!-- Cultural -->
+                            <div class="p-6 rounded-2xl bg-slate-900/70 border border-rose-500/30 space-y-2.5 hover:border-rose-400 hover:bg-slate-900/90 transition-all duration-300 group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-rose-400 bg-rose-400/10 px-3 py-1 rounded-full uppercase border border-rose-400/20">Cultural</span>
+                                    <div class="w-8 h-8 rounded-lg bg-rose-950/80 flex items-center justify-center text-rose-400 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-music"></i>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-black text-white group-hover:text-rose-300 transition-colors">Music & Performance</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Battle of the Bands, Classical Dance Fusion, and live acoustic amphitheater showcases.</p>
+                            </div>
+
+                            <!-- Literary -->
+                            <div class="p-6 rounded-2xl bg-slate-900/70 border border-violet-500/30 space-y-2.5 hover:border-violet-400 hover:bg-slate-900/90 transition-all duration-300 group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-violet-400 bg-violet-400/10 px-3 py-1 rounded-full uppercase border border-violet-400/20">Literary</span>
+                                    <div class="w-8 h-8 rounded-lg bg-violet-950/80 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-black text-white group-hover:text-violet-300 transition-colors">Debates & Quizzes</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">National Parliamentary Debates and the Ultimate Tech & General Trivia quizzes.</p>
+                            </div>
+
+                            <!-- Sports -->
+                            <div class="p-6 rounded-2xl bg-slate-900/70 border border-emerald-500/30 space-y-2.5 hover:border-emerald-400 hover:bg-slate-900/90 transition-all duration-300 group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full uppercase border border-emerald-400/20">Sports</span>
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-950/80 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-gamepad"></i>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-black text-white group-hover:text-emerald-300 transition-colors">Esports & Relays</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Valorant Collegiate Cup and Inter-Varsity Speed Code Relay championships.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Top Squad Leaderboard Preview -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-[#F5D042]/40 shadow-2xl space-y-5 relative">
+                        <div class="flex items-center justify-between border-b border-[#F5D042]/20 pb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F5D042] to-amber-500 text-[#040B28] flex items-center justify-center font-black shadow-md">
+                                    <i class="fa-solid fa-crown text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-black text-white">Live Leaderboard</h3>
+                                    <p class="text-[10px] text-[#F5D042] font-bold tracking-wider uppercase">Current Top Standings</p>
+                                </div>
+                            </div>
+                            <button onclick="switchTab('prizes')" class="text-xs font-black text-[#F5D042] hover:text-white hover:underline transition">View Full</button>
+                        </div>
+
+                        <!-- Top 3 Preview Cards -->
+                        <div class="space-y-3">
+                            <!-- Rank 1 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-[#091547] to-[#11226B]/80 border border-[#F5D042]/60 shadow-lg hover:border-[#F5D042] transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-[#F5D042] text-[#040B28] font-black text-sm flex items-center justify-center shadow">1</div>
+                                    <div>
+                                        <p class="font-black text-white text-sm">CyberAlpha</p>
+                                        <span class="text-[10px] text-amber-300/80 font-mono">TEAM-1001</span>
+                                    </div>
+                                </div>
+                                <span class="text-[#F5D042] font-black text-sm bg-[#040B28] px-3 py-1.5 rounded-xl border border-[#F5D042]/30 shadow-inner">275 pts</span>
+                            </div>
+
+                            <!-- Rank 2 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 hover:border-slate-500 transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-slate-300 text-slate-900 font-black text-sm flex items-center justify-center shadow">2</div>
+                                    <div>
+                                        <p class="font-bold text-white text-sm">NeuralNinjas</p>
+                                        <span class="text-[10px] text-slate-400 font-mono">TEAM-1005</span>
+                                    </div>
+                                </div>
+                                <span class="text-slate-200 font-bold text-sm bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">250 pts</span>
+                            </div>
+
+                            <!-- Rank 3 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 hover:border-slate-500 transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-amber-700 text-amber-100 font-black text-sm flex items-center justify-center shadow">3</div>
+                                    <div>
+                                        <p class="font-bold text-white text-sm">ByteBusters</p>
+                                        <span class="text-[10px] text-slate-400 font-mono">TEAM-1002</span>
+                                    </div>
+                                </div>
+                                <span class="text-slate-200 font-bold text-sm bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">200 pts</span>
+                            </div>
+                        </div>
+
+                        <button onclick="switchTab('teams')" class="w-full bg-[#11226B] hover:bg-[#F5D042] hover:text-[#040B28] text-[#F5D042] font-black text-xs py-3.5 rounded-xl border border-[#F5D042]/30 transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-users"></i> Browse All 15 Registered Squads
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 2. EVENTS CATALOG TAB                          -->
+        <!-- ============================================== -->
+        <section id="tab-events" class="hidden space-y-6 animate-fade">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F5D042]/20 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-[#11226B]/60 border border-[#F5D042]/30 px-3.5 py-1 rounded-full text-[#F5D042] text-[11px] font-black uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-trophy text-xs"></i> 10 Arena Competitions
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-black text-white">Fest Events Catalog</h2>
+                    <p class="text-slate-300 text-sm mt-1">Full schedule of Technical, Cultural, Literary, and Esports arenas with live status & prize pools.</p>
+                </div>
+                <button onclick="loadEventsCatalog()" class="text-xs font-black text-[#F5D042] bg-[#11226B]/80 px-5 py-3 rounded-2xl border border-[#F5D042]/40 hover:bg-[#F5D042] hover:text-[#040B28] transition-all duration-300 flex items-center gap-2 shadow-lg w-fit">
+                    <i class="fa-solid fa-rotate"></i> Sync MySQL Database
+                </button>
+            </div>
+
+            <!-- Dynamic Events List Container -->
+            <div id="events-grid" class="max-w-5xl mx-auto space-y-6"></div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 3. REGISTERED SQUADS TAB                       -->
+        <!-- ============================================== -->
+        <section id="tab-teams" class="hidden space-y-6 animate-fade">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F5D042]/20 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-[#11226B]/60 border border-[#F5D042]/30 px-3.5 py-1 rounded-full text-[#F5D042] text-[11px] font-black uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-users text-xs"></i> Verified Squads
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-black text-white">Registered Squads (15 Teams)</h2>
+                    <p class="text-slate-300 text-sm mt-1">Official rosters with team leads and participant credentials locked in 3NF MySQL database.</p>
+                </div>
+                <button onclick="openModal()" class="bg-gradient-to-r from-[#F5D042] to-amber-400 hover:from-amber-300 hover:to-amber-500 text-[#040B28] text-xs font-black px-6 py-3.5 rounded-2xl shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center gap-2 w-fit">
+                    <i class="fa-solid fa-user-plus"></i> + Register New Squad
+                </button>
+            </div>
+
+            <!-- Dynamic Squads Grid -->
+            <div id="squads-grid" class="max-w-5xl mx-auto space-y-6"></div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 4. PRIZES & STANDINGS TAB                      -->
+        <!-- ============================================== -->
+        <section id="tab-prizes" class="hidden space-y-8 animate-fade">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F5D042]/20 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-[#11226B]/60 border border-[#F5D042]/30 px-3.5 py-1 rounded-full text-[#F5D042] text-[11px] font-black uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-crown text-xs"></i> Official Results & Podiums
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-black text-white">Completed Events & Standings</h2>
+                    <p class="text-slate-300 text-sm mt-1">Verified 1st, 2nd, and 3rd podium finishes with cash rewards and hardware prizes across all arenas.</p>
+                </div>
+                <div>
+                    <span class="glass-panel bg-[#091547]/90 border border-[#F5D042]/40 text-[#F5D042] px-5 py-3 rounded-2xl text-xs font-black shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-ranking-star text-base"></i> Cumulative Weighted Points System
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <!-- Podiums Container -->
+                <div class="lg:col-span-2 space-y-6" id="completed-podiums-container"></div>
+
+                <!-- Overall Standings Sidebar -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-[#F5D042]/40 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-36 h-36 bg-[#F5D042]/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <div class="flex items-center space-x-3.5 mb-6 border-b border-[#F5D042]/20 pb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-[#F5D042]/20 border border-[#F5D042]/40 flex items-center justify-center text-[#F5D042] text-xl font-black shadow-lg">
+                                <i class="fa-solid fa-fire text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-black text-white">Overall Leaderboard</h3>
+                                <p class="text-[11px] text-[#F5D042] font-bold tracking-wider uppercase">Live Cumulative Standings</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3" id="leaderboard-sidebar">
+                            <!-- Initial Default Standings -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-[#091547] to-[#11226B] border border-[#F5D042]/60 text-xs shadow-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-[#F5D042] text-[#040B28] font-black text-sm flex items-center justify-center shadow">1</div>
+                                    <div>
+                                        <p class="font-black text-white text-sm">CyberAlpha</p>
+                                        <span class="text-[10px] text-amber-300 font-mono">TEAM-1001</span>
+                                    </div>
+                                </div>
+                                <span class="text-[#F5D042] font-black text-sm bg-[#040B28] px-3 py-1.5 rounded-xl border border-[#F5D042]/30">275 pts</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 text-xs">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-slate-300 text-slate-900 font-black text-sm flex items-center justify-center shadow">2</div>
+                                    <div>
+                                        <p class="font-bold text-white text-sm">NeuralNinjas</p>
+                                        <span class="text-[10px] text-slate-400 font-mono">TEAM-1005</span>
+                                    </div>
+                                </div>
+                                <span class="text-slate-200 font-black text-sm bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">250 pts</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 text-xs">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-amber-700 text-amber-100 font-black text-sm flex items-center justify-center shadow">3</div>
+                                    <div>
+                                        <p class="font-bold text-white text-sm">ByteBusters</p>
+                                        <span class="text-[10px] text-slate-400 font-mono">TEAM-1002</span>
+                                    </div>
+                                </div>
+                                <span class="text-slate-200 font-black text-sm bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">200 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 5. TIMELINE / SCHEDULES TAB                    -->
+        <!-- ============================================== -->
+        <section id="tab-timeline" class="hidden space-y-8 animate-fade">
+            <!-- Header with Live Ticking Clock Widget -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-[#F5D042]/30 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-[#F5D042]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-[#11226B]/60 border border-[#F5D042]/30 px-3.5 py-1 rounded-full text-[#F5D042] text-[11px] font-black uppercase tracking-wider shadow">
+                        <i class="fa-solid fa-bolt-lightning text-xs text-amber-400 animate-pulse"></i> Live Summit Schedule
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-black text-white">Interactive Festival Timeline</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+                        Track real-time session progress, venues, lead coordinators, and schedules across all immersive days of UNIFEST '26.
+                    </p>
+                </div>
+
+                <!-- Live Ticking Clock Card -->
+                <div class="bg-[#091547] border border-[#F5D042]/40 rounded-2xl px-6 py-4 flex items-center gap-4 shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-[#11226B] border border-[#F5D042]/50 flex items-center justify-center text-[#F5D042] text-xl shadow-inner animate-pulse">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Summit Local Time</div>
+                        <div id="live-clock-display" class="text-xl sm:text-2xl font-black text-[#F5D042] tracking-wider font-mono">--:--:-- --</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls: Day Filter Tabs & Search Bar -->
+            <div class="flex items-center gap-2.5 bg-[#091547]/80 border border-[#F5D042]/30 px-5 py-3 rounded-2xl w-full md:w-auto shadow-lg backdrop-blur-md">
+                <div class="w-8 h-8 rounded-xl bg-[#F5D042] text-[#040B28] flex items-center justify-center font-black text-xs">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Festival Schedule Date</div>
+                    <div class="text-xs font-black text-[#F5D042]">March 20, 2026 (All 10 Events)</div>
+                </div>
+            </div>
+
+                <!-- Real-time Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#F5D042] text-xs"></i>
+                    <input type="text" id="timeline-search" oninput="renderTimelineList()" placeholder="Search sessions, coordinators, venue..." 
+                        class="w-full bg-[#091547]/90 border border-[#F5D042]/30 rounded-2xl pl-10 pr-4 py-3 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#F5D042] shadow-inner transition">
+                </div>
+            </div>
+
+            <!-- Timeline Vertical Track Container -->
+            <div class="relative pl-8 md:pl-12 space-y-6 before:absolute before:left-3.5 md:before:left-5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-[#F5D042] before:via-[#11226B] before:to-slate-800" id="timeline-container">
+                <!-- Dynamically injected event items -->
+            </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 6. PARTNERS TAB                                -->
+        <!-- ============================================== -->
+        <section id="tab-partners" class="hidden space-y-8 animate-fade">
+            <div class="border-b border-[#F5D042]/20 pb-6">
+                <div class="inline-flex items-center gap-2 bg-[#11226B]/60 border border-[#F5D042]/30 px-3.5 py-1 rounded-full text-[#F5D042] text-[11px] font-black uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-handshake text-xs"></i> Corporate Sponsors
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-display font-black text-white">Sponsors & Key Partners</h2>
+                <p class="text-slate-300 text-sm mt-1">Industry giants fueling innovation, hardware prize pools, and production value for UNIFEST '26.</p>
+            </div>
+
+            <div id="sponsors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="mt-16 border-t border-[#F5D042]/20 bg-[#03071E]/90 py-8 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center space-x-2">
+                <span class="font-display font-black text-white">UNIFEST '26</span>
+                <span>• DBMS Academic Capstone Project</span>
+            </div>
+            <div class="text-center sm:text-right">
+                <p>Relational Database Model: MySQL • Express REST API • 15 Normalized Relations</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================== -->
+    <!-- Modal for 4-Member Squad Registration           -->
+    <!-- ============================================== -->
+    <div id="register-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+        <div class="glass-panel max-w-2xl w-full p-6 sm:p-8 rounded-3xl border border-[#F5D042]/40 shadow-2xl space-y-6 max-h-[92vh] overflow-y-auto relative animate-fade">
+            <div class="flex justify-between items-center border-b border-[#F5D042]/20 pb-4">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-display font-black text-white">Squad & Event Registration</h3>
+                    <p class="text-[11px] text-[#F5D042] font-bold uppercase tracking-wider">1. Create Squad & Get Code → 2. Register For Event</p>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800 text-xs font-black">
+                <button type="button" id="mode-create-btn" onclick="setModalMode('create')" class="py-2.5 rounded-xl bg-[#F5D042] text-[#040B28]">
+                    1. Create Squad (Get Code)
+                </button>
+                <button type="button" id="mode-event-btn" onclick="setModalMode('event')" class="py-2.5 rounded-xl text-slate-300 hover:text-white">
+                    2. Register Squad to Event
+                </button>
+            </div>
+
+            <!-- Step 1: Create 4-Member Squad -->
+            <form id="squad-form" onsubmit="handleSquadSubmit(event)" class="space-y-4 text-xs">
+                <!-- Selected College Banner (auto-filled from logged-in user) -->
+                <div class="p-4 rounded-2xl bg-[#091547]/90 border border-[#F5D042]/50 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[10px] font-black text-[#F5D042] uppercase tracking-wider">Selected College (All 4 Members Must Be From Same College)</p>
+                        <p id="squad-college-display" class="text-sm font-black text-white mt-0.5">Not Selected Yet</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-[#F5D042] text-[#040B28] font-black text-[10px] uppercase flex-shrink-0">
+                        Same College Locked
+                    </span>
+                </div>
+
+                <div>
+                    <label class="block font-black text-[#F5D042] uppercase tracking-wider mb-1.5">Squad Name</label>
+                    <input type="text" id="squad-name" required placeholder="e.g. CyberKnights"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-[#F5D042] rounded-2xl px-4 py-3 text-white font-bold outline-none">
+                </div>
+
+                <!-- Member 1 (Team Leader) -->
+                <div class="p-4 rounded-2xl bg-slate-950 border border-[#F5D042]/40 space-y-2.5">
+                    <p class="font-black text-[#F5D042]">Team Leader (Member 1)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <input type="text" id="m1-name" required placeholder="Leader Full Name" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="email" id="m1-email" required placeholder="Leader Email" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="tel" id="m1-phone" required placeholder="Leader Phone Number" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+                    <p class="font-bold text-slate-300">Member 2</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <input type="text" id="m2-name" required placeholder="Member 2 Full Name" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="email" id="m2-email" required placeholder="Member 2 Email" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="tel" id="m2-phone" required placeholder="Member 2 Phone Number" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+                    <p class="font-bold text-slate-300">Member 3</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <input type="text" id="m3-name" required placeholder="Member 3 Full Name" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="email" id="m3-email" required placeholder="Member 3 Email" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="tel" id="m3-phone" required placeholder="Member 3 Phone Number" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+                    <p class="font-bold text-slate-300">Member 4</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <input type="text" id="m4-name" required placeholder="Member 4 Full Name" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="email" id="m4-email" required placeholder="Member 4 Email" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                        <input type="tel" id="m4-phone" required placeholder="Member 4 Phone Number" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-[#F5D042] to-amber-400 text-[#040B28] font-black py-3.5 rounded-2xl shadow-xl text-sm">
+                    Create Squad & Generate Team Code
+                </button>
+            </form>
+
+            <!-- Step 2: Confirm & Register My Team to Event (Leader Only) -->
+            <form id="event-reg-form" onsubmit="handleEventRegistration(event)" class="hidden space-y-4 text-xs">
+                <div>
+                    <label class="block font-black text-[#F5D042] uppercase tracking-wider mb-1.5">Selected Event</label>
+                    <select id="reg-event-select" required class="w-full bg-slate-950 border border-slate-700 focus:border-[#F5D042] rounded-2xl px-4 py-3 text-white font-bold outline-none"></select>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#091547]/90 border border-[#F5D042]/50 space-y-3">
+                    <div class="flex items-center justify-between gap-3 border-b border-[#F5D042]/20 pb-2.5">
+                        <div>
+                            <p class="text-[10px] font-black text-[#F5D042] uppercase tracking-wider">My Team Registration Confirmation</p>
+                            <p id="my-team-reg-name" class="text-base font-black text-white mt-0.5">Checking your squad...</p>
+                            <p id="my-team-reg-code" class="text-[11px] font-mono text-[#F5D042] mt-0.5"></p>
+                        </div>
+                        <span id="my-team-reg-badge" class="px-3 py-1 rounded-xl bg-[#F5D042] text-[#040B28] font-black text-[10px] uppercase flex-shrink-0">
+                            My Team
+                        </span>
+                    </div>
+
+                    <div id="my-team-reg-members" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-200"></div>
+
+                    <p id="my-team-reg-confirm-msg" class="text-xs font-semibold text-amber-200 bg-slate-950/80 border border-[#F5D042]/25 rounded-xl p-3">
+                        Are you sure you want to confirm and register your team for this event?
+                    </p>
+                </div>
+
+                <input type="hidden" id="reg-squad-code" required>
+
+                <button type="submit" id="event-reg-submit-btn" class="w-full bg-gradient-to-r from-[#F5D042] to-amber-400 text-[#040B28] font-black py-3.5 rounded-2xl shadow-xl text-sm">
+                    Confirm & Register Event
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- JavaScript Controller (100% Intact Backend APIs) -->
+    <!-- ============================================== -->
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+
+        const FALLBACK_EVENTS = [
+            { event_name: "Hackathon 2026", category_name: "Technical", venue_name: "Turing Tech Lab 3", prize_pool_inr: 25000, status: "Completed" },
+            { event_name: "Robo Wars", category_name: "Technical", venue_name: "Robotics Arena Hall", prize_pool_inr: 15000, status: "Completed" },
+            { event_name: "AI Model Showdown", category_name: "Technical", venue_name: "Turing Tech Lab 3", prize_pool_inr: 18000, status: "Live" },
+            { event_name: "Cyber Security CTF", category_name: "Technical", venue_name: "Turing Tech Lab 3", prize_pool_inr: 12000, status: "Upcoming" },
+            { event_name: "Battle of the Bands", category_name: "Cultural", venue_name: "Open Air Amphitheater", prize_pool_inr: 10000, status: "Completed" },
+            { event_name: "Classical Dance Fusion", category_name: "Cultural", venue_name: "Main Auditorium", prize_pool_inr: 10000, status: "Upcoming" },
+            { event_name: "National Parliamentary Debate", category_name: "Literary", venue_name: "Main Auditorium", prize_pool_inr: 8000, status: "Upcoming" },
+            { event_name: "Ultimate Tech Quiz", category_name: "Literary", venue_name: "Main Auditorium", prize_pool_inr: 7000, status: "Upcoming" },
+            { event_name: "Valorant Collegiate Cup", category_name: "Sports", venue_name: "Esports Gaming Lounge", prize_pool_inr: 20000, status: "Live" },
+            { event_name: "Inter-Varsity Code Relay", category_name: "Sports", venue_name: "Turing Tech Lab 3", prize_pool_inr: 10000, status: "Upcoming" }
+        ];
+
+        const FALLBACK_PODIUMS = [
+            {
+                event_name: "Hackathon 2026", category_name: "Technical", status: "Completed",
+                podiums: [
+                    { rank: 1, squad_name: "CyberAlpha", code: "TEAM-1001", reward: "Keychron K2 Mechanical Keyboard + ₹15,000 Cash", pts: 100 },
+                    { rank: 2, squad_name: "ByteBusters", code: "TEAM-1002", reward: "Logitech MX Master 3S + ₹7,000 Cash", pts: 75 },
+                    { rank: 3, squad_name: "PixelCraft", code: "TEAM-1003", reward: "Anker Power Bank + ₹3,000 Cash", pts: 50 }
+                ]
+            },
+            {
+                event_name: "Robo Wars", category_name: "Technical", status: "Completed",
+                podiums: [
+                    { rank: 1, squad_name: "QuantumLeap", code: "TEAM-1004", reward: "Razer DeathAdder V3 Pro + ₹10,000 Cash", pts: 100 },
+                    { rank: 2, squad_name: "NeuralNinjas", code: "TEAM-1005", reward: "Anker Power Bank + ₹3,500 Cash", pts: 75 },
+                    { rank: 3, squad_name: "ApexTitans", code: "TEAM-1006", reward: "Exclusive Trophy + ₹1,500 Cash", pts: 50 }
+                ]
+            },
+            { event_name: "AI Model Showdown", category_name: "Technical", status: "Live", podiums: [] },
+            { event_name: "Cyber Security CTF", category_name: "Technical", status: "Upcoming", podiums: [] },
+            {
+                event_name: "Battle of the Bands", category_name: "Cultural", status: "Completed",
+                podiums: [
+                    { rank: 1, squad_name: "NeuralNinjas", code: "TEAM-1005", reward: "Sony WH-1000XM5 Headphones + ₹6,000 Cash", pts: 100 },
+                    { rank: 2, squad_name: "CyberAlpha", code: "TEAM-1001", reward: "Anker Power Bank + ₹3,000 Cash", pts: 75 },
+                    { rank: 3, squad_name: "ByteBusters", code: "TEAM-1002", reward: "Merch Bundle + ₹1,000 Cash", pts: 50 }
+                ]
+            },
+            { event_name: "Classical Dance Fusion", category_name: "Cultural", status: "Upcoming", podiums: [] },
+            { event_name: "National Parliamentary Debate", category_name: "Literary", status: "Upcoming", podiums: [] },
+            { event_name: "Ultimate Tech Quiz", category_name: "Literary", status: "Upcoming", podiums: [] },
+            { event_name: "Valorant Collegiate Cup", category_name: "Sports", status: "Live", podiums: [] },
+            { event_name: "Inter-Varsity Code Relay", category_name: "Sports", status: "Upcoming", podiums: [] }
+        ];
+
+        const FALLBACK_SQUADS = [
+            { squad_code: "TEAM-1001", squad_name: "CyberAlpha", member_count: 4, members: "Aarav Sharma, Rohan Verma, Ananya Sen, Priya Das" },
+            { squad_code: "TEAM-1002", squad_name: "ByteBusters", member_count: 4, members: "Kunal Mehta, Tanuja Rao, Nighat Khan, Aviral Jain" },
+            { squad_code: "TEAM-1003", squad_name: "PixelCraft", member_count: 4, members: "Aniket Roy, Soumya Nair, Darsh Patel, Neha Kapoor" },
+            { squad_code: "TEAM-1004", squad_name: "QuantumLeap", member_count: 4, members: "Siddharth Rao, Meera Nair, Kabir Das, Divya Menon" },
+            { squad_code: "TEAM-1005", squad_name: "NeuralNinjas", member_count: 4, members: "Zoya Akhtar, Arjun Rampal, Tanvi Azmi, Farhan Akhtar" },
+            { squad_code: "TEAM-1006", squad_name: "ApexTitans", member_count: 4, members: "Vikram Batra, Manoj Kumar, Geeta Phogat, Neeraj Chopra" },
+            { squad_code: "TEAM-1007", squad_name: "VortexCoders", member_count: 4, members: "Aditya Roy, Shraddha Kapoor, Varun Dhawan, Alia Bhatt" },
+            { squad_code: "TEAM-1008", squad_name: "MatrixMinds", member_count: 4, members: "Ranbir Kapoor, Deepika Padukone, Shahid Kapoor, Kiara Advani" },
+            { squad_code: "TEAM-1009", squad_name: "IgniteSlayers", member_count: 4, members: "Vicky Kaushal, Katrina Kaif, Ayushmann Khurrana, Bhumi Pednekar" },
+            { squad_code: "TEAM-1010", squad_name: "StellarGeeks", member_count: 4, members: "Kartik Aaryan, Kriti Sanon, Rajkummar Rao, Sanya Malhotra" },
+            { squad_code: "TEAM-1011", squad_name: "CloudNinjas", member_count: 4, members: "Ishaan Khatter, Janhvi Kapoor, Siddhant Chaturvedi, Ananya Panday" },
+            { squad_code: "TEAM-1012", squad_name: "BinaryBots", member_count: 4, members: "Tiger Shroff, Disha Patani, Tara Sutaria, Ahan Shetty" },
+            { squad_code: "TEAM-1013", squad_name: "AlphaWizards", member_count: 4, members: "Dulquer Salmaan, Nazriya Nazim, Nivin Pauly, Sai Pallavi" },
+            { squad_code: "TEAM-1014", squad_name: "ZenithSquad", member_count: 4, members: "Fahadh Faasil, Parvathy Thiruvothu, Tovino Thomas, Aishwarya Lekshmi" },
+            { squad_code: "TEAM-1015", squad_name: "TitanHackers", member_count: 4, members: "Prithviraj Sukumaran, Nayanthara, Kalyani Priyadarshan, Roshan Mathew" }
+        ];
+
+        const FALLBACK_SCHEDULE = [
+            { event_name: "Hackathon 2026", category_name: "Technical", venue_name: "Turing Tech Lab 3", start_time: "2026-03-20 09:00:00", organizer_name: "Dr. Alan Turing" },
+            { event_name: "Robo Wars", category_name: "Technical", venue_name: "Robotics Arena Hall", start_time: "2026-03-20 11:00:00", organizer_name: "Prof. Nikola Tesla" },
+            { event_name: "AI Model Showdown", category_name: "Technical", venue_name: "Turing Tech Lab 3", start_time: "2026-03-21 10:00:00", organizer_name: "Dr. Alan Turing" },
+            { event_name: "Battle of the Bands", category_name: "Cultural", venue_name: "Open Air Amphitheater", start_time: "2026-03-21 17:00:00", organizer_name: "Dr. Hans Zimmer" },
+            { event_name: "Valorant Collegiate Cup", category_name: "Sports", venue_name: "Esports Gaming Lounge", start_time: "2026-03-23 11:00:00", organizer_name: "Coach Milkha Singh" }
+        ];
+
+        const FALLBACK_SPONSORS = [
+            { sponsor_name: "Sony Electronics", tier: "Platinum", contribution_amount: 30000 },
+            { sponsor_name: "Keychron India", tier: "Platinum", contribution_amount: 25000 },
+            { sponsor_name: "Logitech", tier: "Gold", contribution_amount: 15000 },
+            { sponsor_name: "Red Bull", tier: "Silver", contribution_amount: 10000 }
+        ];
+
+        function switchTab(tabId) {
+            ['dashboard', 'events', 'teams', 'prizes', 'timeline', 'partners'].forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (el) el.classList.add('hidden');
+                
+                const btn = document.getElementById('nav-' + t);
+                if (btn) {
+                    btn.className = "nav-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-[#11226B]/60 transition-all flex items-center gap-1.5";
+                }
+            });
+
+            const activeEl = document.getElementById('tab-' + tabId);
+            if (activeEl) activeEl.classList.remove('hidden');
+
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = "nav-btn px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#F5D042] to-amber-400 text-[#040B28] shadow-lg transition-all flex items-center gap-2";
+            }
+
+            if (tabId === 'events') loadEventsCatalog();
+            if (tabId === 'teams') loadSquads();
+            if (tabId === 'prizes') loadStandings();
+            if (tabId === 'timeline') loadTimeline();
+            if (tabId === 'partners') loadPartners();
+        }
+
+        async function loadEventsCatalog() {
+            let events = FALLBACK_EVENTS;
+            try {
+                const res = await fetch(`${API_BASE}/events-full`);
+                const data = await res.json();
+                if (data && data.length > 0) events = data;
+            } catch (err) {
+                console.log("Using static fallback events.");
+            }
+
+            cachedEvents = events;
+
+            const eventsGrid = document.getElementById('events-grid');
+            eventsGrid.className = "max-w-5xl mx-auto space-y-6";
+            eventsGrid.innerHTML = events.map(ev => {
+                const evId = ev.event_id ?? (events.indexOf(ev) + 1);
+                const safeName = String(ev.event_name).replace(/'/g, "\\'");
+
+                let statusBadge = '';
+                if (ev.status === 'Completed') {
+                    statusBadge = '<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Completed</span>';
+                } else if (ev.status === 'Live') {
+                    statusBadge = '<span class="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[11px] font-black px-3.5 py-1 rounded-full animate-pulse flex items-center gap-1.5"><i class="fa-solid fa-fire text-xs"></i> Live Now</span>';
+                } else {
+                    statusBadge = '<span class="bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Upcoming</span>';
+                }
+
+                let actionBtnHTML = '';
+                if (ev.status === 'Completed') {
+                    actionBtnHTML = '<span class="text-xs font-bold text-slate-400 bg-slate-900/90 px-5 py-3 rounded-2xl border border-slate-800 flex items-center gap-2 shadow"><i class="fa-solid fa-lock text-slate-500"></i> Event Concluded</span>';
+                } else if (ev.status === 'Live') {
+                    actionBtnHTML = `<button type="button" onclick="event.stopPropagation(); openModal('event', '${evId}')" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-[#040B28] px-6 py-3 rounded-2xl font-black transition-all shadow-xl flex items-center gap-2 text-sm transform hover:-translate-y-0.5"><i class="fa-solid fa-bolt"></i> Join Live</button>`;
+                } else {
+                    actionBtnHTML = `<button type="button" onclick="event.stopPropagation(); openModal('event', '${evId}')" class="bg-[#11226B] text-[#F5D042] hover:bg-[#F5D042] hover:text-[#040B28] px-6 py-3 rounded-2xl border border-[#F5D042]/30 font-black transition-all flex items-center gap-2 text-sm shadow-lg transform hover:-translate-y-0.5"><i class="fa-solid fa-user-plus"></i> Register Squad</button>`;
+                }
+
+                let domainTheme = {
+                    icon: 'fa-code',
+                    bgGradient: 'from-blue-950/80 via-[#0A174E]/85 to-cyan-950/80',
+                    accentColor: 'text-cyan-400',
+                    badgeBg: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
+                    borderColor: 'border-cyan-500/30 hover:border-cyan-400'
+                };
+
+                if (ev.category_name === 'Cultural') {
+                    domainTheme = {
+                        icon: 'fa-music',
+                        bgGradient: 'from-rose-950/80 via-[#0A174E]/85 to-purple-950/80',
+                        accentColor: 'text-rose-400',
+                        badgeBg: 'bg-rose-500/10 text-rose-400 border-rose-500/30',
+                        borderColor: 'border-rose-500/30 hover:border-rose-400'
+                    };
+                } else if (ev.category_name === 'Literary') {
+                    domainTheme = {
+                        icon: 'fa-book-open',
+                        bgGradient: 'from-indigo-950/80 via-[#0A174E]/85 to-violet-950/80',
+                        accentColor: 'text-violet-400',
+                        badgeBg: 'bg-violet-500/10 text-violet-400 border-violet-500/30',
+                        borderColor: 'border-violet-500/30 hover:border-violet-400'
+                    };
+                } else if (ev.category_name === 'Sports') {
+                    domainTheme = {
+                        icon: 'fa-gamepad',
+                        bgGradient: 'from-emerald-950/80 via-[#0A174E]/85 to-teal-950/80',
+                        accentColor: 'text-emerald-400',
+                        badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+                        borderColor: 'border-emerald-500/30 hover:border-emerald-400'
+                    };
+                }
+
+                return `
+                    <div onclick="inspectEventRegistrations(${evId}, '${safeName}')" class="cursor-pointer glass-panel p-7 sm:p-9 rounded-3xl border ${domainTheme.borderColor} shadow-2xl relative overflow-hidden group transition-all duration-300 bg-gradient-to-r ${domainTheme.bgGradient} transform hover:-translate-y-1">
+                        <div class="absolute -right-8 -bottom-8 w-64 h-64 bg-radial from-[#F5D042]/5 to-transparent rounded-full pointer-events-none"></div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                            <div class="flex items-start sm:items-center space-x-5">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#040B28]/90 border ${domainTheme.borderColor} flex items-center justify-center text-2xl sm:text-3xl ${domainTheme.accentColor} shadow-2xl group-hover:scale-105 transition-transform flex-shrink-0">
+                                    <i class="fa-solid ${domainTheme.icon}"></i>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <span class="text-xs font-black ${domainTheme.badgeBg} px-3.5 py-1 rounded-full uppercase tracking-wider border flex items-center gap-1.5">
+                                            <i class="fa-solid ${domainTheme.icon}"></i> ${ev.category_name}
+                                        </span>
+                                        ${statusBadge}
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-black text-white group-hover:text-[#F5D042] transition-colors">${ev.event_name}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-2.5 sm:gap-3 font-medium">
+                                        <span><i class="fa-solid fa-location-dot text-[#F5D042] mr-1"></i> ${ev.venue_name || 'TBA'}</span>
+                                        <span class="text-slate-600 hidden sm:inline">|</span>
+                                        <span class="font-extrabold text-[#F5D042] bg-[#040B28]/80 px-2.5 py-0.5 rounded-lg border border-[#F5D042]/20"><i class="fa-solid fa-gift mr-1"></i> ₹${Number(ev.prize_pool_inr).toLocaleString()} Pool</span>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-end pt-4 md:pt-0 border-t md:border-t-0 border-slate-800/80">
+                                ${actionBtnHTML}
+                            </div>
+                        </div>
+
+                        <div id="event-reg-panel-${evId}" class="hidden relative z-10"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+       async function loadSquads() {
+            const savedUser = JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            let squads = FALLBACK_SQUADS;
+            try {
+                const params = new URLSearchParams({
+                    email: savedUser?.email || '',
+                    name: savedUser?.full_name || '',
+                    phone: savedUser?.phone || ''
+                });
+                const res = await fetch(`${API_BASE}/squads?${params.toString()}`);
+                const data = await res.json();
+                if (data && data.length > 0) squads = data;
+            } catch (err) {
+                console.log("Using static fallback squads.");
+            }
+
+            const teamIcons = [
+                { icon: 'fa-dragon', gradient: 'from-amber-400 to-rose-600' },
+                { icon: 'fa-bolt', gradient: 'from-cyan-400 to-blue-600' },
+                { icon: 'fa-microchip', gradient: 'from-emerald-400 to-teal-600' },
+                { icon: 'fa-fire-flame-curved', gradient: 'from-orange-400 to-red-600' },
+                { icon: 'fa-hat-wizard', gradient: 'from-purple-400 to-indigo-600' },
+                { icon: 'fa-jet-fighter', gradient: 'from-sky-400 to-blue-700' },
+                { icon: 'fa-ghost', gradient: 'from-pink-400 to-purple-600' },
+                { icon: 'fa-terminal', gradient: 'from-yellow-400 to-amber-600' },
+                { icon: 'fa-meteor', gradient: 'from-rose-400 to-pink-600' },
+                { icon: 'fa-shield-halved', gradient: 'from-emerald-400 to-cyan-600' },
+                { icon: 'fa-brain', gradient: 'from-violet-400 to-fuchsia-600' },
+                { icon: 'fa-skull', gradient: 'from-red-500 to-rose-800' },
+                { icon: 'fa-cube', gradient: 'from-teal-400 to-blue-600' },
+                { icon: 'fa-atom', gradient: 'from-blue-400 to-indigo-600' },
+                { icon: 'fa-crown', gradient: 'from-amber-300 to-yellow-500' }
+            ];
+
+            const squadsGrid = document.getElementById('squads-grid');
+            squadsGrid.className = "max-w-5xl mx-auto space-y-6";
+            squadsGrid.innerHTML = squads.map((sq, index) => {
+                const sqId = sq.squad_id || (index + 1);
+                const safeSquadName = String(sq.squad_name).replace(/'/g, "\\'");
+                const memberList = sq.members ? sq.members.split(',').map(m => m.trim()) : ['Leader', 'Member 2', 'Member 3', 'Member 4'];
+                const tTheme = teamIcons[index % teamIcons.length];
+                const isMyTeam = Number(sq.is_my_team) === 1;
+                const isTeamLeader = Boolean(
+                    isMyTeam &&
+                    savedUser &&
+                    sq.leader_name &&
+                    sq.leader_email &&
+                    sq.leader_phone &&
+                    String(sq.leader_name).trim().toLowerCase() === String(savedUser.full_name || '').trim().toLowerCase() &&
+                    String(sq.leader_email).trim().toLowerCase() === String(savedUser.email || '').trim().toLowerCase() &&
+                    String(sq.leader_phone).trim() === String(savedUser.phone || '').trim()
+                );
+
+                return `
+                    <div onclick="inspectSquadEvents(${sqId}, '${safeSquadName}')" class="cursor-pointer glass-panel p-7 sm:p-9 rounded-3xl border ${isMyTeam ? 'border-[#F5D042]' : 'border-[#F5D042]/30'} shadow-2xl relative overflow-hidden group hover:border-[#F5D042] transition-all duration-300 transform hover:-translate-y-1 space-y-6">
+                        <div class="absolute -right-12 -top-12 w-48 h-48 bg-[#F5D042]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#F5D042]/20 transition-all duration-500"></div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F5D042]/20 pb-5 relative z-10">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${tTheme.gradient} text-[#040B28] flex items-center justify-center font-black text-2xl shadow-xl group-hover:scale-105 transition-transform duration-300">
+                                    <i class="fa-solid ${tTheme.icon}"></i>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <span class="text-xs font-black text-[#F5D042] bg-[#F5D042]/20 px-3 py-1 rounded-full uppercase tracking-wider border border-[#F5D042]/30 font-mono">${sq.squad_code}</span>
+                                        <span class="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-emerald-500/30">
+                                            <i class="fa-solid fa-circle-check text-[9px]"></i> Verified Roster
+                                        </span>
+                                        ${isMyTeam ? `
+                                            <span class="text-[10px] bg-[#F5D042] text-[#040B28] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">
+                                                <i class="fa-solid fa-star mr-1"></i> My Team
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-black text-white mt-1 group-hover:text-[#F5D042] transition-colors">${sq.squad_name}</h3>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-black bg-[#11226B] text-[#F5D042] px-4 py-2.5 rounded-xl border border-[#F5D042]/40 shadow-lg flex items-center gap-2 font-mono">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> 4 / 4 Squad Active
+                                </span>
+                                ${isTeamLeader ? `
+                                    <button type="button" onclick="event.stopPropagation(); disbandSquad(${sqId}, '${safeSquadName}')"
+                                        class="text-xs font-black bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white px-4 py-2.5 rounded-xl border border-rose-500/40 transition-all shadow-lg flex items-center gap-1.5">
+                                        <i class="fa-solid fa-trash-can"></i> Disband Team
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 relative z-10">
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-id-badge text-[#F5D042]"></i> Official Squad Members
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                ${memberList.map((mem, mIdx) => {
+                                    let badgeHTML = mIdx === 0 ?
+                                        '<span class="text-[10px] bg-[#F5D042] text-[#040B28] font-black px-2.5 py-1 rounded-lg flex items-center gap-1.5 shadow-md"><i class="fa-solid fa-crown text-xs"></i> Team Leader</span>' :
+                                        `<span class="text-[10px] bg-slate-800 text-slate-300 font-bold px-2.5 py-1 rounded-lg border border-slate-700">Member ${mIdx + 1}</span>`;
+                                    let iconClass = mIdx === 0 ? 'fa-crown text-[#F5D042] animate-pulse' : 'fa-user text-slate-400';
+                                    let bgStyle = mIdx === 0 ? 'bg-gradient-to-r from-slate-900 to-[#11226B]/50 border-[#F5D042]/50 shadow-lg' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700';
+
+                                    return `
+                                        <div class="p-3.5 sm:p-4 rounded-2xl border ${bgStyle} flex items-center justify-between transition-all duration-300 hover:translate-x-1 group/mem">
+                                            <div class="flex items-center space-x-3.5">
+                                                <div class="w-9 h-9 rounded-xl bg-slate-950 border border-slate-700 flex items-center justify-center text-xs shadow-inner">
+                                                    <i class="fa-solid ${iconClass}"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-black text-white text-xs group-hover/mem:text-[#F5D042] transition-colors">${mem}</p>
+                                                    <p class="text-[10px] text-slate-400 font-mono mt-0.5">unifest26.mem_${index+1}_${mIdx+1}@uni.edu</p>
+                                                </div>
+                                            </div>
+                                            ${badgeHTML}
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div id="squad-events-panel-${sqId}" class="hidden relative z-10"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadStandings() {
+            const container = document.getElementById('completed-podiums-container');
+            if (!container) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/podiums-full`);
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                
+                const podiumData = await res.json();
+                console.log("LIVE API /podiums-full DATA:", podiumData); // Check your F12 Console to verify this!
+
+                container.innerHTML = podiumData.map(ev => {
+                    let statusBadge = '';
+                    let contentHTML = '';
+
+                    if (ev.status === 'Completed' && ev.podiums && ev.podiums.length > 0) {
+                        statusBadge = '<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-xs"></i> Completed</span>';
+                        
+                        contentHTML = `<div class="space-y-3 pt-2">` + ev.podiums.map(pod => {
+                            let rankStyle = "";
+                            let rankIcon = "";
+                            if (pod.rank === 1) {
+                                rankStyle = "bg-gradient-to-br from-[#F5D042] to-amber-500 text-[#040B28] border border-[#F5D042] shadow-md font-black";
+                                rankIcon = '<i class="fa-solid fa-trophy text-[#040B28]"></i>';
+                            } else if (pod.rank === 2) {
+                                rankStyle = "bg-slate-300 text-slate-900 border border-slate-400 shadow-md font-black";
+                                rankIcon = '<i class="fa-solid fa-medal text-slate-800"></i>';
+                            } else {
+                                rankStyle = "bg-amber-800/90 text-amber-200 border border-amber-600 shadow-md font-black";
+                                rankIcon = '<i class="fa-solid fa-award text-amber-300"></i>';
+                            }
+
+                            return `
+                                <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-center justify-between text-xs hover:border-[#F5D042]/50 transition-all duration-300">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 rounded-xl ${rankStyle} text-sm flex items-center justify-center gap-1">
+                                            ${rankIcon} ${pod.rank}
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center gap-2">
+                                                <p class="font-black text-white text-sm">${pod.squad_name}</p>
+                                                <span class="text-[10px] font-bold text-[#F5D042] bg-[#F5D042]/10 px-2 py-0.5 rounded font-mono">${pod.code}</span>
+                                            </div>
+                                            <p class="text-slate-300 text-xs mt-0.5 flex items-center gap-1.5 font-medium">
+                                                <i class="fa-solid fa-gift text-[#F5D042]"></i> ${pod.reward}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="font-black text-[#F5D042] bg-[#040B28] px-4 py-2 rounded-xl border border-[#F5D042]/40 text-sm shadow font-mono">${pod.pts} Pts</span>
+                                </div>
+                            `;
+                        }).join('') + `</div>`;
+                    } else if (ev.status === 'Live') {
+                        statusBadge = '<span class="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5 animate-pulse"><i class="fa-solid fa-fire text-xs"></i> Live Now</span>';
+                        contentHTML = `
+                            <div class="p-6 rounded-2xl bg-slate-900/60 border border-amber-500/30 text-center space-y-2">
+                                <i class="fa-solid fa-bolt text-2xl text-amber-400 animate-bounce"></i>
+                                <p class="text-sm font-black text-white">⚡ Results En Route... Arena Battles In Progress!</p>
+                                <p class="text-xs text-slate-400">Podiums and gold/silver/bronze rewards will be unlocked immediately upon competition completion.</p>
+                            </div>
+                        `;
+                    } else {
+                        statusBadge = '<span class="bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[11px] font-black px-3.5 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-clock text-xs"></i> Upcoming</span>';
+                        contentHTML = `
+                            <div class="p-6 rounded-2xl bg-slate-900/60 border border-blue-500/30 text-center space-y-2">
+                                <i class="fa-solid fa-hourglass-start text-2xl text-blue-400"></i>
+                                <p class="text-sm font-black text-white">⚔️ Arena Awaiting Battle — Not Declared Yet!</p>
+                                <p class="text-xs text-slate-400">Teams are preparing. Check back once the event concludes for verified leaderboard standings.</p>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-[#F5D042]/30 space-y-5 shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-[#F5D042]/5 rounded-bl-full pointer-events-none"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-[#F5D042]/20 border border-[#F5D042]/40 flex items-center justify-center text-[#F5D042] text-lg font-black shadow-lg">
+                                        <i class="fa-solid fa-trophy"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-display font-black text-white">${ev.event_name} Podiums</h3>
+                                        <p class="text-[11px] text-[#F5D042] font-semibold tracking-wider uppercase">${ev.category_name} Arena</p>
+                                    </div>
+                                </div>
+                                ${statusBadge}
+                            </div>
+                            ${contentHTML}
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                console.error("API Fetch Error:", err);
+                container.innerHTML = `
+                    <div class="glass-panel p-8 rounded-3xl text-center text-rose-400 text-xs border border-rose-500/30 space-y-2">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-rose-400"></i>
+                        <p class="font-black text-sm text-white">API Connection Failed</p>
+                        <p class="text-slate-300 font-mono">${err.message}</p>
+                    </div>
+                `;
+            }
+        }
+        let currentTimelineDay = 1;
+
+        // Initialize Live Ticking Clock
+        function initLiveClock() {
+            setInterval(() => {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                const clockEl = document.getElementById('live-clock-display');
+                if (clockEl) clockEl.textContent = timeString;
+            }, 1000);
+        }
+
+        function filterTimelineDay(day) {
+            currentTimelineDay = day;
+            document.querySelectorAll('.day-filter-btn').forEach((btn, idx) => {
+                if (idx + 1 === day) {
+                    btn.className = "day-filter-btn px-6 py-2.5 rounded-xl text-xs font-black transition-all bg-[#F5D042] text-[#040B28] shadow";
+                } else {
+                    btn.className = "day-filter-btn px-6 py-2.5 rounded-xl text-xs font-black transition-all text-slate-300 hover:text-white";
+                }
+            });
+            renderTimelineList();
+        }
+
+        async function loadTimeline() {
+            initLiveClock();
+            renderTimelineList();
+        }
+
+        async function renderTimelineList() {
+            let events = FALLBACK_SCHEDULE;
+            try {
+                const res = await fetch(`${API_BASE}/schedule`);
+                const data = await res.json();
+                if (data && data.length > 0) events = data;
+            } catch (err) {
+                console.log("Using local catalog schedule fallback.");
+            }
+
+            const searchQuery = document.getElementById('timeline-search')?.value.toLowerCase() || "";
+
+            const filtered = events.filter(ev => {
+                const matchesSearch = ev.event_name.toLowerCase().includes(searchQuery) || 
+                                      ev.venue_name.toLowerCase().includes(searchQuery) || 
+                                      ev.organizer_name.toLowerCase().includes(searchQuery);
+                return matchesSearch;
+            });
+
+            const container = document.getElementById('timeline-container');
+            if (!container) return;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-panel p-8 rounded-3xl text-center text-slate-400 text-xs border border-[#F5D042]/20">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-[#F5D042] mb-2"></i>
+                        <p>No catalog sessions match your search criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(ev => {
+                let iconClass = "fa-calendar-days";
+                if (ev.category_name === 'Cultural') iconClass = "fa-masks-theater";
+                else if (ev.category_name === 'Literary') iconClass = "fa-book-open";
+                else if (ev.category_name === 'Sports') iconClass = "fa-trophy";
+                else if (ev.category_name === 'Technical') iconClass = "fa-microchip";
+
+                const timeFormatted = ev.start_time ? ev.start_time.replace('T', ' ').substring(0, 16) : '09:30 AM - 11:30 AM';
+
+                return `
+                    <div class="relative group animate-fade">
+                        <!-- Node Circle Icon on Track -->
+                        <div class="absolute -left-8 md:-left-12 top-6 w-7 h-7 md:w-9 md:h-9 rounded-xl bg-[#040B28] border-2 border-[#F5D042] flex items-center justify-center text-[#F5D042] text-xs shadow-lg group-hover:scale-110 group-hover:bg-[#F5D042] group-hover:text-[#040B28] transition-all duration-300">
+                            <i class="fa-solid ${iconClass}"></i>
+                        </div>
+
+                        <!-- Event Card -->
+                        <div class="glass-panel bg-[#091547]/90 border border-[#F5D042]/30 rounded-3xl p-6 md:p-7 shadow-xl hover:border-[#F5D042] transition-all duration-300 relative overflow-hidden">
+                            <div class="absolute right-0 top-0 w-32 h-32 bg-[#F5D042]/5 rounded-bl-full pointer-events-none"></div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                                <div class="inline-flex items-center gap-2 bg-[#11226B] border border-[#F5D042]/30 px-3.5 py-1.5 rounded-full text-[#F5D042] text-[11px] font-black shadow-inner font-mono">
+                                    <i class="fa-regular fa-clock text-xs"></i> ${timeFormatted}
+                                </div>
+
+                                <div class="inline-flex items-center gap-1.5 bg-[#F5D042]/10 border border-[#F5D042]/30 px-3.5 py-1.5 rounded-full text-[#F5D042] text-[11px] font-black">
+                                    <i class="fa-solid fa-location-dot"></i> ${ev.venue_name}
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl md:text-2xl font-display font-black text-white group-hover:text-[#F5D042] transition-colors">${ev.event_name}</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed font-normal">
+                                Official competitive schedule, scoring protocols, and rules for <span class="text-white font-bold">${ev.event_name}</span> under the <span class="text-[#F5D042] font-semibold">${ev.category_name}</span> domain.
+                            </p>
+
+                            <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="flex items-center gap-2 text-xs text-slate-300 font-bold">
+                                    <div class="w-6 h-6 rounded-lg bg-[#11226B] flex items-center justify-center text-[#F5D042] border border-[#F5D042]/30">
+                                        <i class="fa-solid fa-user-shield text-[10px]"></i>
+                                    </div>
+                                    Lead Coordinator: <span class="text-white">${ev.organizer_name}</span>
+                                </div>
+
+                                <button onclick="alert('Session saved to your personal UNIFEST itinerary!')" class="text-xs font-black text-[#F5D042] hover:text-white flex items-center gap-1.5 transition bg-[#11226B]/60 hover:bg-[#11226B] border border-[#F5D042]/30 px-4 py-2 rounded-xl shadow w-fit">
+                                    <i class="fa-regular fa-bookmark"></i> Save Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadPartners() {
+            let sponsors = FALLBACK_SPONSORS;
+            try {
+                const res = await fetch(`${API_BASE}/sponsors`);
+                const data = await res.json();
+                if (data && data.length > 0) sponsors = data;
+            } catch (err) {
+                console.log("Using static fallback sponsors.");
+            }
+
+            const sponsorsGrid = document.getElementById('sponsors-grid');
+            if (!sponsorsGrid) return;
+
+            sponsorsGrid.innerHTML = sponsors.map(sp => {
+                let tierBadge = 'bg-[#F5D042]/20 text-[#F5D042] border-[#F5D042]/40';
+                if (sp.tier === 'Platinum') tierBadge = 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40';
+                else if (sp.tier === 'Gold') tierBadge = 'bg-amber-500/20 text-amber-400 border-amber-500/40';
+                else if (sp.tier === 'Silver') tierBadge = 'bg-slate-300/20 text-slate-300 border-slate-400/40';
+
+                return `
+                    <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-[#F5D042]/20 text-center space-y-3 group hover:border-[#F5D042] transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="text-[11px] font-black ${tierBadge} px-3.5 py-1 rounded-full uppercase tracking-wider border inline-block">${sp.tier} Partner</span>
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#040B28] border border-slate-700 flex items-center justify-center text-[#F5D042] text-2xl shadow-inner group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="text-xl font-display font-black text-white group-hover:text-[#F5D042] transition-colors">${sp.sponsor_name}</h3>
+                        <p class="text-xs text-slate-400 font-mono">Grant: ₹${Number(sp.contribution_amount).toLocaleString()}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let cachedEvents = [];
+
+        let cachedMySquad = null;
+
+        async function fetchMySquad() {
+            const savedUser = JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            if (!savedUser?.email || !savedUser?.full_name || !savedUser?.phone) {
+                cachedMySquad = null;
+                return null;
+            }
+            try {
+                const params = new URLSearchParams({
+                    email: savedUser.email || '',
+                    name: savedUser.full_name || '',
+                    phone: savedUser.phone || ''
+                });
+                const res = await fetch(`${API_BASE}/squads?${params.toString()}`);
+                const squads = await res.json();
+                cachedMySquad = Array.isArray(squads)
+                    ? squads.find(s => Number(s.is_my_team) === 1) || null
+                    : null;
+                return cachedMySquad;
+            } catch {
+                return cachedMySquad;
+            }
+        }
+
+        async function syncMyTeamForEventModal(prefillCode = '') {
+            const savedUser = JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            const eventSelect = document.getElementById('reg-event-select');
+            const selectedEventText = eventSelect?.options[eventSelect.selectedIndex]?.textContent || 'this event';
+
+            const codeInput = document.getElementById('reg-squad-code');
+            const nameEl = document.getElementById('my-team-reg-name');
+            const codeEl = document.getElementById('my-team-reg-code');
+            const membersEl = document.getElementById('my-team-reg-members');
+            const confirmMsgEl = document.getElementById('my-team-reg-confirm-msg');
+            const badgeEl = document.getElementById('my-team-reg-badge');
+            const submitBtn = document.getElementById('event-reg-submit-btn');
+
+            const myTeam = await fetchMySquad();
+            const resolvedCode = myTeam?.squad_code || prefillCode || '';
+
+            if (!myTeam || !resolvedCode) {
+                if (codeInput) codeInput.value = '';
+                if (nameEl) nameEl.textContent = 'No Squad Found for Your Account';
+                if (codeEl) codeEl.textContent = 'Create your 4-member squad in Step 1 first.';
+                if (membersEl) membersEl.innerHTML = '';
+                if (confirmMsgEl) confirmMsgEl.textContent = 'You do not have a squad associated with your login details.';
+                if (badgeEl) {
+                    badgeEl.textContent = 'No Team';
+                    badgeEl.className = 'px-3 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 font-black text-[10px] uppercase flex-shrink-0';
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+                return;
+            }
+
+            const isLeader = Boolean(
+                savedUser &&
+                myTeam.leader_name &&
+                myTeam.leader_email &&
+                myTeam.leader_phone &&
+                String(myTeam.leader_name).trim().toLowerCase() === String(savedUser.full_name || '').trim().toLowerCase() &&
+                String(myTeam.leader_email).trim().toLowerCase() === String(savedUser.email || '').trim().toLowerCase() &&
+                String(myTeam.leader_phone).trim() === String(savedUser.phone || '').trim()
+            );
+
+            const memberList = myTeam.members
+                ? myTeam.members.split(',').map(m => m.trim())
+                : ['Leader', 'Member 2', 'Member 3', 'Member 4'];
+
+            if (codeInput) codeInput.value = resolvedCode;
+            if (nameEl) nameEl.textContent = myTeam.squad_name;
+            if (codeEl) codeEl.textContent = `${resolvedCode}${myTeam.college_name ? ' • ' + myTeam.college_name : ''}`;
+            if (membersEl) {
+                membersEl.innerHTML = memberList.map((mem, idx) => `
+                    <div class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
+                        <span class="font-bold text-white truncate">${mem}</span>
+                        <span class="text-[10px] font-black ${idx === 0 ? 'text-[#F5D042]' : 'text-slate-400'}">${idx === 0 ? 'Leader' : 'Member ' + (idx + 1)}</span>
+                    </div>
+                `).join('');
+            }
+
+            if (isLeader) {
+                if (confirmMsgEl) {
+                    confirmMsgEl.textContent = `Confirm: Register "${myTeam.squad_name}" with these 4 members for ${selectedEventText}?`;
+                }
+                if (badgeEl) {
+                    badgeEl.textContent = 'Leader Verified';
+                    badgeEl.className = 'px-3 py-1 rounded-xl bg-[#F5D042] text-[#040B28] font-black text-[10px] uppercase flex-shrink-0';
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            } else {
+                if (confirmMsgEl) {
+                    confirmMsgEl.textContent = `Only the Team Leader (${myTeam.leader_name || 'Leader'}) can register "${myTeam.squad_name}" for events.`;
+                }
+                if (badgeEl) {
+                    badgeEl.textContent = 'Leader Only';
+                    badgeEl.className = 'px-3 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 font-black text-[10px] uppercase flex-shrink-0';
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function setModalMode(mode) {
+            const createForm = document.getElementById('squad-form');
+            const eventForm = document.getElementById('event-reg-form');
+            const createBtn = document.getElementById('mode-create-btn');
+            const eventBtn = document.getElementById('mode-event-btn');
+
+            if (mode === 'event') {
+                createForm.classList.add('hidden');
+                eventForm.classList.remove('hidden');
+                eventBtn.className = "py-2.5 rounded-xl bg-[#F5D042] text-[#040B28]";
+                createBtn.className = "py-2.5 rounded-xl text-slate-300 hover:text-white";
+                populateEventDropdown();
+                syncMyTeamForEventModal();
+            } else {
+                eventForm.classList.add('hidden');
+                createForm.classList.remove('hidden');
+                createBtn.className = "py-2.5 rounded-xl bg-[#F5D042] text-[#040B28]";
+                eventBtn.className = "py-2.5 rounded-xl text-slate-300 hover:text-white";
+            }
+        }
+
+        function populateEventDropdown(selectedEventId = '') {
+            const select = document.getElementById('reg-event-select');
+            if (!select) return;
+            select.innerHTML = cachedEvents
+                .filter(ev => ev.event_id)
+                .map(ev => `<option value="${ev.event_id}" ${String(ev.event_id) === String(selectedEventId) ? 'selected' : ''}>${ev.event_name} (${ev.status})</option>`)
+                .join('');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('register-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openModal(mode = 'create', preselectedEventId = '', prefillCode = '') {
+            const modal = document.getElementById('register-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            setModalMode(mode);
+            syncSquadCollegeFromUser();
+            if (preselectedEventId) populateEventDropdown(preselectedEventId);
+            if (mode === 'event') syncMyTeamForEventModal(prefillCode);
+        }
+
+       async function handleSquadSubmit(e) {
+            e.preventDefault();
+            const savedUser = JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            const collegeName = savedUser?.college_name || '';
+            const squadName = document.getElementById('squad-name').value;
+
+            const members = [
+                {
+                    name: document.getElementById('m1-name').value,
+                    email: document.getElementById('m1-email').value,
+                    phone: document.getElementById('m1-phone').value
+                },
+                {
+                    name: document.getElementById('m2-name').value,
+                    email: document.getElementById('m2-email').value,
+                    phone: document.getElementById('m2-phone').value
+                },
+                {
+                    name: document.getElementById('m3-name').value,
+                    email: document.getElementById('m3-email').value,
+                    phone: document.getElementById('m3-phone').value
+                },
+                {
+                    name: document.getElementById('m4-name').value,
+                    email: document.getElementById('m4-email').value,
+                    phone: document.getElementById('m4-phone').value
+                }
+            ];
+
+            const res = await fetch(`${API_BASE}/squads`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    squadName,
+                    collegeName,
+                    creatorEmail: savedUser?.email || '',
+                    members
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) return alert(`Error: ${data.error}`);
+
+            alert(`Squad Created! Your Team Code is: ${data.squadCode}. Now enter this code to register for an event.`);
+            document.getElementById('squad-form').reset();
+            syncSquadCollegeFromUser();
+            await loadSquads();
+            openModal('event', '', data.squadCode);
+        }
+
+        async function handleEventRegistration(e) {
+            e.preventDefault();
+            const savedUser = JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            const eventId = document.getElementById('reg-event-select').value;
+            const squadCode = document.getElementById('reg-squad-code').value.trim().toUpperCase();
+
+            if (!savedUser?.email || !savedUser?.full_name || !savedUser?.phone) {
+                return alert('Please log in with the Team Leader account first.');
+            }
+            if (!squadCode) {
+                return alert('No squad found for your account.');
+            }
+
+            const res = await fetch(`${API_BASE}/registrations`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    eventId,
+                    squadCode,
+                    leaderName: savedUser.full_name,
+                    leaderEmail: savedUser.email,
+                    leaderPhone: savedUser.phone
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) return alert(`Error: ${data.error}`);
+
+            alert(data.message);
+            document.getElementById('event-reg-form').reset();
+            closeModal();
+            await loadEventsCatalog();
+            await loadSquads();
+        }
+
+        // Click an event card to see how many squads have registered + which squads
+        async function inspectEventRegistrations(eventId, fallbackName) {
+            const detailsBox = document.getElementById(`event-reg-panel-${eventId}`);
+            if (!detailsBox) return;
+
+            if (!detailsBox.classList.contains('hidden')) {
+                detailsBox.classList.add('hidden');
+                return;
+            }
+
+            detailsBox.classList.remove('hidden');
+            detailsBox.innerHTML = `<p class="text-xs text-slate-400 pt-3">Loading registered squads...</p>`;
+
+            try {
+                const res = await fetch(`${API_BASE}/events/${eventId}/registrations`);
+                const rawText = await res.text();
+
+                let data;
+                try {
+                    data = JSON.parse(rawText);
+                } catch {
+                    throw new Error(`Endpoint returned non-JSON (${res.status}). Check /api/events/${eventId}/registrations route.`);
+                }
+
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+                const squads = Array.isArray(data.squads) ? data.squads : [];
+                const count = data.registered_count ?? squads.length;
+                const maxSquads = data.max_squads ?? '∞';
+
+                const listHTML = squads.length
+                    ? squads.map(s => `
+                        <span class="px-3 py-1.5 rounded-xl bg-[#11226B] text-[#F5D042] font-mono text-xs border border-[#F5D042]/30">
+                            ${s.squad_name} (${s.squad_code})
+                        </span>
+                    `).join('')
+                    : `<span class="text-xs text-slate-400">No squads registered in this event yet.</span>`;
+
+                detailsBox.innerHTML = `
+                    <div class="pt-4 mt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-2">
+                            <p class="text-xs font-black text-[#F5D042]">
+                                Participating Squads (${count} / ${maxSquads})
+                            </p>
+                            <div class="flex flex-wrap gap-2">${listHTML}</div>
+                        </div>
+                        <button type="button" onclick="event.stopPropagation(); openModal('event', '${eventId}')"
+                            class="px-4 py-2 rounded-xl bg-[#F5D042] text-[#040B28] font-black text-xs w-fit flex-shrink-0">
+                            + Register Squad
+                        </button>
+                    </div>
+                `;
+            } catch (err) {
+                detailsBox.innerHTML = `<p class="text-xs text-rose-400 pt-3">${fallbackName}: ${err.message}</p>`;
+            }
+        }
+
+        // Click a squad card to see which events they have registered for
+        async function inspectSquadEvents(squadId, squadName) {
+            const panel = document.getElementById(`squad-events-panel-${squadId}`);
+            if (!panel) return;
+
+            if (!panel.classList.contains('hidden')) {
+                panel.classList.add('hidden');
+                return;
+            }
+
+            panel.classList.remove('hidden');
+            panel.innerHTML = `<p class="text-xs text-slate-400">Loading registered events for ${squadName}...</p>`;
+
+            try {
+                const res = await fetch(`${API_BASE}/squads/${squadId}/events`);
+                const events = await res.json();
+                if (!res.ok) throw new Error(events.error);
+
+                panel.innerHTML = `
+                    <div class="pt-4 border-t border-slate-800/80 space-y-2">
+                        <p class="text-xs font-black text-[#F5D042]">
+                            Registered Events (${events.length})
+                        </p>
+                        ${
+                            events.length
+                                ? `<div class="flex flex-wrap gap-2">${events.map(ev => `
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-[#F5D042]/30 text-xs text-white font-semibold">
+                                        ${ev.event_name} <span class="text-[#F5D042]">(${ev.category_name} • ${ev.status})</span>
+                                    </span>
+                                `).join('')}</div>`
+                                : `<p class="text-xs text-slate-400">This squad has not registered for any events yet.</p>`
+                        }
+                    </div>
+                `;
+            } catch (err) {
+                panel.innerHTML = `<p class="text-xs text-rose-400 pt-3">${err.message}</p>`;
+            }
+        }
+
+        async function disbandSquad(squadId, squadName) {
+            const savedUser = JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            if (!savedUser?.email || !savedUser?.full_name || !savedUser?.phone) {
+                return alert('Please log in first.');
+            }
+            if (!confirm(`Are you sure you want to disband "${squadName}"? This will remove the squad and all its event registrations.`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/squads/${squadId}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: savedUser.full_name,
+                        email: savedUser.email,
+                        phone: savedUser.phone
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) return alert(`Error: ${data.error}`);
+
+                alert(data.message);
+                await loadSquads();
+                await loadEventsCatalog();
+            } catch (err) {
+                alert(`Disband Error: ${err.message}`);
+            }
+        }
+
+        const GMAIL_REGEX = /^[a-z0-9._%+-]+@gmail\.com$/i;
+
+        function syncSquadCollegeFromUser(user) {
+            const collegeEl = document.getElementById('squad-college-display');
+            const saved = user || JSON.parse(localStorage.getItem('unifest_user') || 'null');
+            if (collegeEl) {
+                collegeEl.textContent = saved?.college_name || 'Not Selected Yet';
+            }
+            const m1Name = document.getElementById('m1-name');
+            const m1Email = document.getElementById('m1-email');
+            const m1Phone = document.getElementById('m1-phone');
+            if (saved) {
+                if (m1Name && !m1Name.value) m1Name.value = saved.full_name || '';
+                if (m1Email && !m1Email.value) m1Email.value = saved.email || '';
+                if (m1Phone && !m1Phone.value) m1Phone.value = saved.phone || '';
+            }
+        }
+
+        function applyUserUI(user) {
+            const gate = document.getElementById('user-login-gate');
+            const badge = document.getElementById('logged-user-badge');
+            if (gate) gate.classList.add('hidden');
+            if (badge) {
+                badge.classList.remove('hidden');
+                document.getElementById('header-user-name').textContent = user.full_name;
+                document.getElementById('header-user-college').textContent = user.college_name;
+            }
+            syncSquadCollegeFromUser(user);
+            loadSquads();
+        }
+
+        function checkUserSession() {
+            const saved = localStorage.getItem('unifest_user');
+            if (saved) {
+                try {
+                    applyUserUI(JSON.parse(saved));
+                } catch {
+                    localStorage.removeItem('unifest_user');
+                }
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('unifest_user');
+            document.getElementById('user-login-gate').classList.remove('hidden');
+            document.getElementById('logged-user-badge').classList.add('hidden');
+        }
+
+        async function handleUserLogin(e) {
+            e.preventDefault();
+
+            const emailVal = document.getElementById('login-email').value.trim().toLowerCase();
+            if (!GMAIL_REGEX.test(emailVal)) {
+                alert('Only @gmail.com email addresses are allowed to log in.');
+                document.getElementById('login-email').focus();
+                return;
+            }
+
+            const btn = document.getElementById('login-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+
+            const payload = {
+                fullName: document.getElementById('login-name').value,
+                collegeName: document.getElementById('login-college').value,
+                email: emailVal,
+                phone: document.getElementById('login-phone').value
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Login failed');
+
+                localStorage.setItem('unifest_user', JSON.stringify(data.user));
+                applyUserUI(data.user);
+            } catch (err) {
+                alert(`Login Error: ${err.message}`);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Enter UNIFEST \'26 <i class="fa-solid fa-arrow-right ml-1"></i>';
+            }
+        }
+
+        // Initialize default view on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserSession();
+            loadEventsCatalog();
+            loadStandings();
+            initLiveClock();
+        });
+    </script>
+</body>
+</html>
