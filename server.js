@@ -36,7 +36,7 @@ app.get('/api/podiums-full', async (req, res) => {
                    s.points_awarded AS pts
             FROM standings s
             JOIN squads sq ON s.squad_id = sq.squad_id
-            LEFT JOIN TechPrizes tp ON s.prize_id = tp.prize_id
+            LEFT JOIN techprizes tp ON s.prize_id = tp.prize_id
             ORDER BY s.rank_position ASC
         `);
 
@@ -73,7 +73,7 @@ app.get('/api/standings', async (req, res) => {
             FROM standings s
             JOIN events e ON s.event_id = e.event_id
             JOIN squads sq ON s.squad_id = sq.squad_id
-            LEFT JOIN TechPrizes tp ON s.prize_id = tp.prize_id
+            LEFT JOIN techPrizes tp ON s.prize_id = tp.prize_id
             ORDER BY s.points_awarded DESC, s.rank_position ASC
         `);
         res.json(rows);
